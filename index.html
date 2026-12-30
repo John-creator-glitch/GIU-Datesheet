@@ -121,7 +121,7 @@ footer{background:var(--card);border-top:1px solid var(--line);color:var(--mut);
 /* colour and compact spacing */
 body{background:#EAF2ED}
 main.wrap{padding-bottom:14px}
-@media screen and (min-width:1001px){main.wrap{display:flex;flex-direction:column}#home:not([hidden])~#out{flex:1;display:flex;flex-direction:column}#home:not([hidden])~#out>.grid{flex:1;max-height:520px}}
+
 header{background:var(--gd);border:0;border-bottom:4px solid var(--gold);padding:8px 0}
 header img{background:#fff;border-radius:50%;padding:3px}
 h1{color:#fff;font-size:22px}
@@ -141,7 +141,7 @@ header #cycle{background:var(--gold);border:0;color:#14231B}
 .pickers #go:disabled{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
 .bar{margin:12px 0 8px}
 .bar>b{color:var(--gd);border-left:4px solid var(--gold);padding-left:8px}
-.grid{grid-template-columns:repeat(4,1fr);gap:8px}
+.grid{grid-template-columns:repeat(3,1fr);gap:10px}
 button.card{justify-content:flex-start;gap:10px;padding:9px 10px;border-color:#CBDDD2;border-radius:10px}
 button.card:hover{background:var(--soft);border-color:var(--g)}
 .card .ab{flex:none;width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--g);color:#fff;font-size:13px;font-weight:700}
@@ -225,11 +225,18 @@ footer{background:var(--gd);border:0;color:#CFE3D8;padding:9px 16px;line-height:
   .mt{background:var(--soft);padding-bottom:7px}
 }
 @media screen and (max-width:560px){.grid{grid-template-columns:1fr}.list{max-height:60vh}.list .opt{flex-wrap:wrap;gap:0 12px}}
-@media screen and (min-width:1001px){.card:last-child:nth-child(4n+1){grid-column:1/-1}.card:last-child:nth-child(4n+2){grid-column:span 3}.card:last-child:nth-child(4n+3){grid-column:span 2}}
-@media screen and (min-width:561px) and (max-width:1000px){.grid{grid-template-columns:1fr 1fr}.card:last-child:nth-child(odd){grid-column:1/-1}}
+@media screen and (min-width:561px) and (max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
 @media screen and (max-width:560px){.grid{grid-template-columns:1fr}}
 @media screen and (max-width:340px){.pickers>div,.filters>div{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* balanced layout */
+@media screen{
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  .wrap{max-width:1120px;padding:0 16px}
+  main.wrap{flex:1 0 auto;padding-bottom:16px}
+  footer{margin-top:auto}
+}
+footer small{display:block;text-align:right;margin-top:2px}
 @media print{
   @page{size:A4 landscape;margin:10mm}
   header{background:#fff!important}

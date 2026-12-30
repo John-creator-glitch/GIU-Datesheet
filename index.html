@@ -318,6 +318,18 @@ body.home .card small{font-size:12px;margin-top:3px}
 footer{background:transparent;border:0;border-top:1px solid var(--line);color:#8A968F;font-size:11px;padding:8px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
 @media screen and (max-width:760px){#note{margin-top:10px;padding:8px 10px;font-size:12px}footer .wrap{justify-content:center;text-align:center}}
+body.home .grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;grid-auto-rows:auto;gap:0 1px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--sh);padding:0;margin-bottom:6px}
+body.home button.card,body.home button.card:hover{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 0 0 1px var(--line);transform:none;background:#fff;padding:11px 16px}
+body.home button.card:hover{background:var(--soft)}
+footer .wrap{max-width:none;padding:0 16px;justify-content:space-between}
+footer .wrap span+span{margin-left:auto;text-align:right}
+@media screen and (max-width:760px){body.home .grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}footer .wrap{justify-content:space-between;text-align:left}}
+body footer .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 16px;align-items:center;max-width:none;padding:0 16px}
+footer .wrap span:first-child{grid-column:2;text-align:center}
+footer .wrap span+span{grid-column:3;margin:0;justify-self:end}
+footer a{color:var(--g);font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media screen and (max-width:760px){body footer .wrap{grid-template-columns:1fr}footer .wrap span:first-child,footer .wrap span+span{grid-column:1}footer .wrap span+span{text-align:right}}
 footer small{display:block;text-align:right;margin-top:2px}
 @media print{
   @page{size:A4 landscape;margin:10mm}
@@ -449,7 +461,7 @@ function load(data){
   if(m.logo){$('logo').src=m.logo;$('logo').hidden=false;}
   $('note').innerHTML=(m.footer?'<span>'+esc(m.footer)+'</span>':'')+(m.updated?'<small>Last updated: '+esc(m.updated)+'</small>':'');
   $('note').hidden=!(m.footer||m.updated);
-  $('foot').innerHTML='<div class="wrap"><span>'+esc(m.copyright)+'</span><span>Developed by Nadab Liaqat</span></div>';
+  $('foot').innerHTML='<div class="wrap"><span>'+esc(String(m.copyright||'').replace(/Nadab Liaqat\s*[-–|,]?\s*/i,''))+'</span><span>Developed by Nadab Liaqat</span></div>';
   draw();
 }
 
@@ -540,7 +552,7 @@ function draw(){
     pickers();suggest(false);
     function short(n){return n.replace(/^Department of /i,'');}
     
-    $('out').innerHTML='<div class="bar"><b>Select your department</b><div>'+tabs+' <span class="count">'+depts.length+' departments</span></div></div><div class="grid">'+
+    $('out').innerHTML='<div class="bar"><b>Select your department</b><div>'+tabs+' <span class="count">'+depts.length+' departments</span></div></div><div class="grid" style="--rows:'+Math.ceil(depts.length/2)+'">'+
       depts.slice().sort(function(a,b){return short(a.name).localeCompare(short(b.name));}).map(function(d){
         var pr=uniq(base.filter(function(x){return x.slug===d.slug;}).map(function(x){return x.prog;})),nm=short(d.name);
         return '<button class="card" data-d="'+esc(d.slug)+'"><span class="ab" aria-hidden="true">'+esc(nm.charAt(0).toUpperCase())+'</span><span><b>'+esc(nm)+'</b><small>'+esc(pr.join(' · '))+'</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';
